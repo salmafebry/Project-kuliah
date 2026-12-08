@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- 100% Transparent Background -->
+    
+    <!-- Main Steering Wheel Ring (Extra Bold) -->
+    <circle cx="200" cy="180" r="148" stroke="#003594" stroke-width="42"/>
+    
+    <!-- Steering Wheel Pattern (The 'Y' shape from the user's reference) -->
+    <path d="M78 145 C 130 145, 175 165, 200 215 C 225 165, 270 145, 322 145" stroke="#003594" stroke-width="42" stroke-linecap="round" fill="none"/>
+    <path d="M135 260 C 160 235, 200 220, 200 215 V 335" stroke="#003594" stroke-width="42" stroke-linecap="round" fill="none"/>
+    <path d="M265 260 C 240 235, 200 220, 200 215" stroke="#003594" stroke-width="42" stroke-linecap="round" fill="none"/>
+    
+    <!-- Text Branding (Styled Blue, Bold, Transparent Background) -->
+    <text x="50%" y="385" text-anchor="middle" font-family="'Comic Sans MS', 'Brush Script MT', cursive" font-size="78" font-weight="900" fill="#4B91F7" style="font-style: italic;">Trans Metro Bdg</text>
+</svg>

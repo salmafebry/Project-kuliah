@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabel Pengujian UAT - Damri-App</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            margin: 20px;
+            color: #333;
+        }
+        h2 {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            vertical-align: top;
+            font-size: 11pt;
+        }
+        th {
+            background-color: #f2f2f2;
+            text-align: center;
+            font-weight: bold;
+        }
+        .center {
+            text-align: center;
+        }
+        ol {
+            margin: 0;
+            padding-left: 18px;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        .section-header {
+            background-color: #e6e6e6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>TABEL SKENARIO PENGUJIAN UAT (BLACK BOX TESTING) - DAMRI-APP</h2>
+    <p style="font-style: italic; color: #555; font-size: 10pt;">
+        <strong>Petunjuk Salin ke Microsoft Word:</strong><br>
+        1. Buka file HTML ini di browser Anda (klik dua kali pada file).<br>
+        2. Blok seluruh tabel di bawah ini (atau tekan Ctrl+A lalu hilangkan blok teks petunjuk ini jika perlu, atau cukup seret mouse untuk memblok tabelnya saja).<br>
+        3. Salin (Ctrl+C).<br>
+        4. Tempel (Ctrl+V) langsung ke dokumen Microsoft Word Anda.<br>
+        5. Kolom, baris gabungan (rowspan), penomoran langkah, dan garis tepi tabel akan terkonversi dengan rapi secara otomatis sesuai format di Microsoft Word.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th style="width: 20%;">Nama Pengujian</th>
+                <th style="width: 40%;">Langkah Pengujian</th>
+                <th style="width: 25%;">Hasil yang Diharapkan</th>
+                <th style="width: 10%;">Hasil</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- SECTION: OTENTIKASI & AKUN -->
+            <tr class="section-header">
+                <td colspan="5">A. MODUL OTENTIKASI & AKUN</td>
+            </tr>
+            <!-- 1. Register Penumpang -->
+            <tr>
+                <td rowspan="2" class="center">1</td>
+                <td rowspan="2">Registrasi Penumpang (Register)</td>
+                <td>
+                    <ol>
+                        <li>Buka Website Damri-App</li>
+                        <li>Klik "Register"</li>
+                    </ol>
+                </td>
+                <td>Menampilkan Halaman Register Penumpang</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Buka Halaman Register</li>
+                        <li>Isi Data Form (Nama, Email, Password, Konfirmasi Password)</li>
+                        <li>Klik tombol "Register"</li>
+                    </ol>
+                </td>
+                <td>Berhasil Registrasi Akun dan dialihkan ke Dashboard Penumpang</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 2. Register Supir -->
+            <tr>
+                <td rowspan="2" class="center">2</td>
+                <td rowspan="2">Registrasi Supir (Driver Register)</td>
+                <td>
+                    <ol>
+                        <li>Buka Website Damri-App</li>
+                        <li>Akses halaman <code>/driver/register</code> atau Klik "Daftar sebagai Supir"</li>
+                    </ol>
+                </td>
+                <td>Menampilkan Halaman Register Supir</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Buka Halaman Register Supir</li>
+                        <li>Isi Data Form (Nama, Email, No. HP, Password, Konfirmasi Password)</li>
+                        <li>Klik tombol "Register"</li>
+                    </ol>
+                </td>
+                <td>Berhasil Registrasi Akun Supir dan dialihkan ke Dashboard Supir</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 3. Login -->
+            <tr>
+                <td rowspan="2" class="center">3</td>
+                <td rowspan="2">Login (Semua User Role)</td>
+                <td>
+                    <ol>
+                        <li>Buka Website Damri-App</li>
+                        <li>Klik "Login"</li>
+                    </ol>
+                </td>
+                <td>Menampilkan Halaman Login</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Buka Halaman Login</li>
+                        <li>Masukkan Kredensial (Email & Password)</li>
+                        <li>Klik tombol "Sign In"</li>
+                    </ol>
+                </td>
+                <td>Berhasil Login dan diarahkan ke Dashboard sesuai Role masing-masing (Admin, Penumpang, Supir, Petugas)</td>
+                <td class="center">Berhasil</td>
+            </tr>
+
+            <!-- SECTION: ADMIN -->
+            <tr class="section-header">
+                <td colspan="5">B. MODUL ADMIN</td>
+            </tr>
+            <!-- 4. Manajemen Lokasi -->
+            <tr>
+                <td rowspan="2" class="center">4</td>
+                <td rowspan="2">Manajemen Lokasi (Google Maps)</td>
+                <td>
+                    <ol>
+                        <li>Login sebagai Admin</li>
+                        <li>Buka menu "Master Data Lokasi" (<code>/lokasi</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan halaman peta Google Maps beserta daftar lokasi (halte)</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Klik "Tambah"</li>
+                        <li>Isi data form (Nama Halte, Alamat)</li>
+                        <li>Geser pin/marker merah di Google Maps untuk menentukan latitude & longitude</li>
+                        <li>Klik tombol "Simpan"</li>
+                    </ol>
+                </td>
+                <td>Lokasi baru beserta koordinatnya berhasil disimpan dan muncul di daftar serta peta</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 5. Manajemen Data Bus -->
+            <tr>
+                <td rowspan="2" class="center">5</td>
+                <td rowspan="2">Manajemen Data Bus</td>
+                <td>
+                    <ol>
+                        <li>Login sebagai Admin</li>
+                        <li>Buka menu "Master Data Bus" (<code>/bus</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan halaman daftar bus DAMRI yang terdaftar</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Klik "Tambah Bus" atau isi form data bus baru</li>
+                        <li>Isi data form (Kode Bus, Nama Bus, Jam Operasional, Rute Terminal)</li>
+                        <li>Klik tombol "Simpan"</li>
+                    </ol>
+                </td>
+                <td>Data bus baru berhasil ditambahkan ke database dan muncul di tabel master bus</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 6. Manajemen Data Jarak & Waktu -->
+            <tr>
+                <td rowspan="2" class="center">6</td>
+                <td rowspan="2">Manajemen Data Jarak & Waktu</td>
+                <td>
+                    <ol>
+                        <li>Login sebagai Admin</li>
+                        <li>Buka menu "Master Jarak & Waktu" (<code>/jarak-waktu</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan tabel relasi jarak dan durasi perjalanan antar halte</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Klik "Tambah Data" atau isi form relasi</li>
+                        <li>Pilih Halte Asal, Halte Tujuan, isi Jarak (km) dan Waktu Tempuh (menit)</li>
+                        <li>Klik tombol "Simpan"</li>
+                    </ol>
+                </td>
+                <td>Relasi rute baru berhasil tersimpan dan siap digunakan untuk kalkulasi perjalanan</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 7. Manajemen Data Harga / Tarif -->
+            <tr>
+                <td rowspan="2" class="center">7</td>
+                <td rowspan="2">Manajemen Data Harga / Tarif</td>
+                <td>
+                    <ol>
+                        <li>Login sebagai Admin</li>
+                        <li>Buka menu "Master Harga" (<code>/harga</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan daftar tarif ongkos bus aktif berdasarkan zona/rute</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Klik "Tambah/Ubah Tarif"</li>
+                        <li>Masukkan tarif harga baru untuk rute tertentu</li>
+                        <li>Klik tombol "Simpan"</li>
+                    </ol>
+                </td>
+                <td>Konfigurasi tarif baru berhasil disimpan dan diterapkan pada kalkulasi tiket penumpang</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 8. Persetujuan Refund Tiket Penumpang -->
+            <tr>
+                <td rowspan="3" class="center">8</td>
+                <td rowspan="3">Persetujuan Refund Tiket Penumpang</td>
+                <td>
+                    <ol>
+                        <li>Login sebagai Admin</li>
+                        <li>Buka menu "Permintaan Refund" (<code>/admin/refunds</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan daftar permintaan pengembalian dana tiket penumpang dengan status pending</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Pilih salah satu transaksi pending</li>
+                        <li>Klik tombol "Setujui"</li>
+                    </ol>
+                </td>
+                <td>Status refund berubah menjadi "Approved/Disetujui" dan notifikasi persetujuan muncul</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Pilih salah satu transaksi pending</li>
+                        <li>Klik tombol "Tolak"</li>
+                    </ol>
+                </td>
+                <td>Status refund berubah menjadi "Rejected/Ditolak" dan dana dibatalkan untuk dikembalikan</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 9. Persetujuan Penarikan Dana Supir -->
+            <tr>
+                <td rowspan="3" class="center">9</td>
+                <td rowspan="3">Persetujuan Penarikan Dana Supir (Withdrawal)</td>
+                <td>
+                    <ol>
+                        <li>Login sebagai Admin</li>
+                        <li>Buka menu "Penarikan Dana Supir" (<code>/admin/withdrawals</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan daftar pengajuan pencairan saldo oleh para supir</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Pilih pengajuan saldo supir berstatus pending</li>
+                        <li>Klik tombol "Setujui"</li>
+                    </ol>
+                </td>
+                <td>Status penarikan berubah menjadi "Approved/Disetujui" dan dana berhasil dicairkan</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Pilih pengajuan saldo supir berstatus pending</li>
+                        <li>Klik tombol "Tolak"</li>
+                    </ol>
+                </td>
+                <td>Status penarikan berubah menjadi "Rejected/Ditolak" dan nominal saldo dikembalikan ke akun supir</td>
+                <td class="center">Berhasil</td>
+            </tr>
+
+            <!-- SECTION: PENUMPANG -->
+            <tr class="section-header">
+                <td colspan="5">C. MODUL PENUMPANG (PASSENGER)</td>
+            </tr>
+            <!-- 10. Pencarian Rute & Bus DAMRI -->
+            <tr>
+                <td rowspan="3" class="center">10</td>
+                <td rowspan="3">Pencarian Rute &amp; Bus DAMRI</td>
+                <td>
+                    <ol>
+                        <li>Login sebagai Penumpang</li>
+                        <li>Buka Dashboard Penumpang (<code>/passenger</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan halaman utama pencarian tiket dengan pilihan Halte Asal dan Halte Tujuan</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Pilih Halte Asal dan Halte Tujuan yang berbeda</li>
+                        <li>Klik tombol "Cari Bus"</li>
+                    </ol>
+                </td>
+                <td>Sistem mencocokkan rute dan mengarahkan ke halaman <code>/passenger/bus</code> berisi daftar bus DAMRI yang tersedia</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Pilih Halte Asal dan Halte Tujuan yang sama</li>
+                        <li>Klik tombol "Cari Bus"</li>
+                    </ol>
+                </td>
+                <td>Sistem memblokir pencarian dan menampilkan pesan kesalahan: "Titik keberangkatan dan tujuan tidak boleh sama."</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 11. Cek Ongkos & Detail Rute -->
+            <tr>
+                <td class="center">11</td>
+                <td>Cek Ongkos &amp; Detail Rute</td>
+                <td>
+                    <ol>
+                        <li>Pada halaman hasil pencarian bus, pilih armada DAMRI yang diinginkan</li>
+                        <li>Klik tombol "Detail Bus / Cek Ongkos"</li>
+                    </ol>
+                </td>
+                <td>Mengarahkan ke halaman <code>/passenger/cek-ongkos/{id}</code> serta menampilkan detail rute, jarak, estimasi waktu, dan tarif ongkos per zona</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 12. Pemesanan / Booking Tiket -->
+            <tr>
+                <td rowspan="2" class="center">12</td>
+                <td rowspan="2">Pemesanan / Booking Tiket</td>
+                <td>
+                    <ol>
+                        <li>Di halaman cek ongkos, klik tombol "Booking Tiket"</li>
+                    </ol>
+                </td>
+                <td>Menampilkan halaman form booking tiket dengan ringkasan rute</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Isi data Nama Penumpang dan Jumlah Tiket</li>
+                        <li>Klik tombol "Lanjutkan Pembayaran"</li>
+                    </ol>
+                </td>
+                <td>Transaksi booking terbuat di sistem dan dialihkan ke halaman pembayaran <code>/passenger/payment/{id}</code></td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 13. Pembayaran Tiket Digital -->
+            <tr>
+                <td rowspan="2" class="center">13</td>
+                <td rowspan="2">Pembayaran Tiket Digital (Tripay Gateway)</td>
+                <td>
+                    <ol>
+                        <li>Di halaman pembayaran, pilih metode pembayaran (misal Gopay atau QRIS)</li>
+                        <li>Klik tombol "Bayar Sekarang"</li>
+                    </ol>
+                </td>
+                <td>Tripay menghasilkan kode bayar atau QR Code dinamis beserta petunjuk pembayaran</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Lakukan pembayaran/simulasi bayar tagihan</li>
+                    </ol>
+                </td>
+                <td>Pembayaran berhasil terverifikasi, status transaksi berubah menjadi "Paid" (Lunas)</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 14. Cetak Struk & QR Code Tiket -->
+            <tr>
+                <td class="center">14</td>
+                <td>Cetak Struk &amp; QR Code Tiket (Receipt)</td>
+                <td>
+                    <ol>
+                        <li>Buka menu riwayat transaksi penumpang atau klik "Lihat Tiket" setelah transaksi lunas</li>
+                    </ol>
+                </td>
+                <td>Menampilkan halaman <code>/passenger/receipt/{id}</code> yang berisi ringkasan pembayaran dan QR Code unik tiket</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 15. Pengajuan Refund -->
+            <tr>
+                <td rowspan="2" class="center">15</td>
+                <td rowspan="2">Pengajuan Refund (Pembatalan Tiket)</td>
+                <td>
+                    <ol>
+                        <li>Buka menu "Pengembalian Dana" (<code>/passenger/refund</code>)</li>
+                        <li>Pilih tiket lunas/aktif yang belum digunakan</li>
+                    </ol>
+                </td>
+                <td>Menampilkan form pengajuan refund</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Isi bank/e-wallet tujuan transfer refund</li>
+                        <li>Unggah bukti foto pendukung (misal identitas/bukti bayar)</li>
+                        <li>Klik tombol "Ajukan Refund"</li>
+                    </ol>
+                </td>
+                <td>Permintaan refund terkirim ke antrean admin dengan status "Pending"</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 16. Pelacakan Bus Terkini -->
+            <tr>
+                <td class="center">16</td>
+                <td>Pelacakan Bus Terkini (Real-time Tracking)</td>
+                <td>
+                    <ol>
+                        <li>Buka struk tiket aktif di halaman Receipt (<code>/passenger/receipt/{id}</code>)</li>
+                        <li>Klik tombol "Lacak Bus"</li>
+                    </ol>
+                </td>
+                <td>Mengarahkan ke halaman <code>/passenger/tracking/{id}</code> yang menampilkan Google Maps dengan lokasi bus real-time berdasarkan koordinat supir</td>
+                <td class="center">Berhasil</td>
+            </tr>
+
+            <!-- SECTION: SUPIR -->
+            <tr class="section-header">
+                <td colspan="5">D. MODUL SUPIR (DRIVER)</td>
+            </tr>
+            <!-- 17. Dashboard & Status Supir -->
+            <tr>
+                <td class="center">17</td>
+                <td>Dashboard &amp; Status Supir</td>
+                <td>
+                    <ol>
+                        <li>Login sebagai Supir</li>
+                        <li>Masuk ke halaman Dashboard Supir (<code>/driver</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan informasi total pendapatan, riwayat verifikasi, status bus, dan tombol operasional</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 18. Scan & Verifikasi Tiket Penumpang -->
+            <tr>
+                <td rowspan="4" class="center">18</td>
+                <td rowspan="4">Scan &amp; Verifikasi Tiket Penumpang</td>
+                <td>
+                    <ol>
+                        <li>Buka menu "Scan Tiket" di Dashboard Supir</li>
+                    </ol>
+                </td>
+                <td>Kamera HP aktif di halaman <code>/driver/scan</code> bersiap memindai kode</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Arahkan kamera ke QR Code tiket digital milik penumpang</li>
+                    </ol>
+                </td>
+                <td>Kamera berhasil membaca kode dan dialihkan ke halaman verifikasi <code>/driver/verify/{id}</code></td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Klik tombol "Verifikasi Tiket" pada detail tiket penumpang yang valid</li>
+                    </ol>
+                </td>
+                <td>Status tiket berubah menjadi "Terverifikasi" (Verified) dan komisi langsung ditambahkan ke saldo supir</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Pindai tiket yang sudah kadaluarsa atau sudah digunakan sebelumnya</li>
+                    </ol>
+                </td>
+                <td>Sistem menolak verifikasi dan memunculkan peringatan kesalahan</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <!-- 19. Pengajuan Penarikan Saldo -->
+            <tr>
+                <td rowspan="2" class="center">19</td>
+                <td rowspan="2">Pengajuan Penarikan Saldo (Withdrawal)</td>
+                <td>
+                    <ol>
+                        <li>Buka menu "Tarik Dana" (<code>/driver/withdraw</code>)</li>
+                    </ol>
+                </td>
+                <td>Menampilkan sisa saldo aktif, form tujuan transfer, dan riwayat penarikan supir</td>
+                <td class="center">Berhasil</td>
+            </tr>
+            <tr>
+                <td>
+                    <ol>
+                        <li>Isi jumlah dana yang ingin dicairkan</li>
+                        <li>Masukkan Nama Bank &amp; No Rekening/E-wallet tujuan</li>
+                        <li>Klik tombol "Ajukan Penarikan"</li>
+                    </ol>
+                </td>
+                <td>Saldo dipotong sementara, dan pengajuan dengan status "Pending" masuk ke antrean persetujuan admin</td>
+                <td class="center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
