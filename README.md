@@ -1,4 +1,4 @@
-# Tugas Salma Febryatha - Kuliner
+# Makanan Nusantara Kuliner
 
 ## Project Description
 UI/UX Design project created using Figma.
